@@ -1,0 +1,43 @@
+.g-custom-note {
+  display: inline-block !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  margin-left: 8px !important;
+  max-width: 150px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-family: Arial, sans-serif !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  z-index: 9999 !important; /* Force it to the front */
+  position: relative !important;
+}
+
+/* Saved Note Style */
+.g-custom-note.has-note {
+  background-color: #fefacb !important;
+  color: #333 !important;
+  border: 1px solid #f1d200 !important;
+}
+
+/* Empty Button Style (Hidden until hover) */
+.g-custom-note.add-note {
+  background-color: #f1f3f4 !important;
+  color: #5f6368 !important;
+  border: 1px dashed #dadce0 !important;
+  opacity: 0 !important; 
+  transition: opacity 0.2s !important;
+}
+
+/* Show the "+ Note" button when hovering over the email row */
+tr.zA:hover .g-custom-note.add-note {
+  opacity: 1 !important;
+}
+
+.g-custom-note.add-note:hover {
+  background-color: #e8eaed !important;
+  color: #202124 !important;
+}

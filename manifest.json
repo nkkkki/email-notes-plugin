@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Inline Notes",
+  "version": "2.0",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
