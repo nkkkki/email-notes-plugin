@@ -1,0 +1,207 @@
+/* src/styles.css - Global Styles for Gmail Notes Extension */
+
+:root {
+  --primary-color: #1a73e8;
+  --success-color: #188038;
+  --warning-color: #f29900;
+  --error-color: #ea4335;
+  --bg-note: #fefacb;
+  --text-default: #202124;
+  --border-default: #dadce0;
+  --bg-hover: #e8eaed;
+}
+
+[data-dark-mode] {
+  --bg-note: #3d3d3d;
+  --text-default: #e8eaed;
+  --border-default: #5f6368;
+  --bg-hover: #5f6368;
+}
+
+/* Note badges in email list */
+.g-custom-note {
+  display: inline-block !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  margin-left: 8px !important;
+  max-width: 150px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-family: Arial, sans-serif !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  z-index: 9999 !important;
+  position: relative !important;
+  transition: all 0.2s ease !important;
+}
+
+.g-custom-note.has-note {
+  background-color: var(--bg-note) !important;
+  color: var(--text-default) !important;
+  border: 1px solid var(--primary-color) !important;
+}
+
+.g-custom-note.add-note {
+  background-color: var(--bg-hover) !important;
+  color: var(--text-default) !important;
+  border: 1px dashed var(--border-default) !important;
+  opacity: 0 !important;
+}
+
+tr.zA:hover .g-custom-note.add-note {
+  opacity: 1 !important;
+}
+
+.g-custom-note.add-note:hover {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+/* Modal Overlay */
+.g-note-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Modal Window */
+.g-note-modal {
+  background: white;
+  color: var(--text-default);
+  padding: 20px;
+  border-radius: 8px;
+  width: 350px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: Arial, sans-serif;
+  animation: slideUp 0.3s ease;
+}
+
+[data-dark-mode] .g-note-modal {
+  background: #202124;
+  color: #e8eaed;
+}
+
+.g-note-modal h3 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.g-note-modal textarea,
+.g-note-modal select {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  color: var(--text-default);
+  background: white;
+  font-size: 13px;
+}
+
+[data-dark-mode] .g-note-modal textarea,
+[data-dark-mode] .g-note-modal select {
+  background: #3d3d3d;
+  color: #e8eaed;
+  border-color: #5f6368;
+}
+
+.g-note-modal textarea {
+  height: 80px;
+  resize: none;
+}
+
+.g-note-modal textarea:focus,
+.g-note-modal select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+}
+
+.g-note-modal .timestamps {
+  font-size: 11px;
+  color: #5f6368;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.g-note-modal .btn-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.g-note-modal button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  font-size: 13px;
+}
+
+.g-note-modal .btn-save {
+  background: var(--primary-color);
+  color: white;
+}
+
+.g-note-modal .btn-save:hover {
+  background: #1765cc;
+}
+
+.g-note-modal .btn-cancel {
+  background: var(--bg-hover);
+  color: var(--text-default);
+}
+
+.g-note-modal .btn-cancel:hover {
+  background: #dadce0;
+}
+
+.g-note-modal .btn-delete {
+  background: var(--error-color);
+  color: white;
+  margin-right: auto;
+}
+
+.g-note-modal .btn-delete:hover {
+  background: #f55044;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

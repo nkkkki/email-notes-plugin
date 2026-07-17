@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <h2>Gmail Notes Manager</h2>
+    
+    <div class="tabs">
+      <div class="tab active" data-target="search-panel">Search Notes</div>
+      <div class="tab" data-target="tags-panel">Manage Tags</div>
+      <div class="tab" data-target="backup-panel">Backup</div>
+    </div>
+
+    <!-- Search Panel -->
+    <div id="search-panel" class="panel active">
+      <input type="text" id="search-input" placeholder="Search text, sender, subject, tags...">
+      <div id="search-results"></div>
+    </div>
+
+    <!-- Tags Panel -->
+    <div id="tags-panel" class="panel">
+      <div style="display:flex; gap:5px; margin-bottom: 15px; align-items: center;">
+        <input type="color" id="new-tag-color" value="#1a73e8" style="width:30px; height:30px; padding:0; border:none; cursor:pointer;" title="Choose tag color">
+        <input type="text" id="new-tag-input" placeholder="Tag name...">
+        <button id="add-tag-btn" style="background:#1a73e8; color:white; border:none; border-radius:4px; padding:0 15px; height: 30px; cursor:pointer; font-weight:bold;">Add</button>
+        <button id="cancel-edit-btn" style="display:none; background:#f1f3f4; color:#3c4043; border:1px solid #ddd; border-radius:4px; padding:0 10px; height: 30px; cursor:pointer; font-weight:bold;">Cancel</button>
+      </div>
+      <div id="tag-list"></div>
+    </div>
+
+    <!-- Backup Panel -->
+    <div id="backup-panel" class="panel">
+      <div class="backup-section">
+        <h3>Export Data</h3>
+        <p>Download your notes and tags as JSON</p>
+        <button id="export-btn" style="background:#188038; color:white; border:none; border-radius:4px; padding:8px 16px; cursor:pointer; font-weight:bold; width:100%;">Export All Data</button>
+      </div>
+      
+      <div class="backup-section">
+        <h3>Import Data</h3>
+        <p>Restore notes and tags from a backup file</p>
+        <button id="import-btn" style="background:#f29900; color:white; border:none; border-radius:4px; padding:8px 16px; cursor:pointer; font-weight:bold; width:100%;">Import from File</button>
+        <input type="file" id="import-file" accept=".json" style="display:none;">
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
