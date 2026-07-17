@@ -1,13 +1,21 @@
 {
   "manifest_version": 3,
   "name": "Gmail Inline Notes",
-  "version": "2.0",
+  "version": "2.2",
+  "description": "Add color-coded notes and tags to Gmail emails",
   "permissions": ["storage"],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
   "content_scripts": [
     {
       "matches": ["https://mail.google.com/*"],
-      "js": ["content.js"],
-      "css": ["styles.css"]
+      "js": ["src/content/index.js"],
+      "css": ["src/styles.css"]
     }
-  ]
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Gmail Notes Manager"
+  }
 }
